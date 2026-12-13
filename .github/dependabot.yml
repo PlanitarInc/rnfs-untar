@@ -1,0 +1,22 @@
+# Dependabot security updates only; version updates are deliberately disabled.
+# This entry shapes security PRs on master: one grouped npm PR, labeled.
+# Not covered: github-actions (security updates reach it without an entry here; the
+# single workflow floats on @v3 majors, so an advisory fix usually lands without a
+# PR). It does not get grouped as a result.
+
+version: 2
+
+updates:
+  # open-pull-requests-limit: 0 disables version updates; it does NOT throttle security PRs
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    labels:
+      - automated/security
+    groups:
+      security-fixes:
+        applies-to: security-updates
+        patterns:
+          - "*"
